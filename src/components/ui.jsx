@@ -19,6 +19,7 @@ const PATHS = {
   tag: <><path d="M3.5 12.2V5.5a2 2 0 0 1 2-2h6.7l8.3 8.3a2 2 0 0 1 0 2.8l-5.6 5.6a2 2 0 0 1-2.8 0z" /><circle cx="8.5" cy="8.5" r="1.2" /></>,
   chart: <><path d="M4 20V4" /><path d="M4 20h16" /><path d="M8 16v-4M12.5 16V8M17 16v-6" /></>,
   logout: <><path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14" /><path d="M10 12h10M17 8.5 20.5 12 17 15.5" /></>,
+  chevronLeft: <path d="m15 18-6-6 6-6" />,
   plus: <path d="M12 5v14M5 12h14" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   x: <path d="M6 6l12 12M18 6 6 18" />,
@@ -106,6 +107,31 @@ export function PasswordField({ label = 'password', ...rest }) {
         </svg>
       </button>
     </span>
+  );
+}
+
+export function PasswordChecklist({ password = '', className = '' }) {
+  if (!password) return null;
+
+  const requirements = [
+    { label: 'At least 8 characters', met: Array.from(password).length >= 8 },
+    { label: 'At least one lowercase letter', met: /[a-z]/.test(password) },
+    { label: 'At least one uppercase letter', met: /[A-Z]/.test(password) },
+    { label: 'At least one number', met: /[0-9]/.test(password) },
+    { label: 'At least one special character', met: /[^\p{L}\p{N}]/u.test(password) },
+  ];
+  const unmet = requirements.filter(({ met }) => !met);
+  if (!unmet.length) return null;
+
+  return (
+    <ul className={`password-checklist ${className}`.trim()} aria-label="Password requirements">
+      {unmet.map(({ label }) => (
+        <li key={label} className="is-unmet" aria-label={`${label}: not met`}>
+          <Icon name="x" />
+          <span>{label}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

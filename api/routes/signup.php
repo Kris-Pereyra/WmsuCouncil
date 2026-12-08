@@ -52,9 +52,8 @@ $phone = normalize_phone($f['contact_no']);
 if ($phone === null) {
     $errors[] = 'Enter a Philippine mobile number such as 0917 123 4567.';
 }
-if (strlen($pass) < 8 || strlen($pass) > 72) {
-    $errors[] = 'Password must be 8 to 72 characters long.';
-} elseif (!hash_equals($pass, $pass2)) {
+$errors = array_merge($errors, password_policy_errors($pass));
+if (!hash_equals($pass, $pass2)) {
     $errors[] = 'The two passwords do not match.';
 }
 

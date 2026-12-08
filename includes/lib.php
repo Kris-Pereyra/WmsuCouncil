@@ -8,6 +8,7 @@ require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/mail.php';
 require_once __DIR__ . '/migrate.php';
+require_once __DIR__ . '/password.php';
 
 const AVATAR_DIR       = __DIR__ . '/../uploads/avatars';
 const AVATAR_MAX_BYTES = 2 * 1024 * 1024;    
@@ -99,10 +100,13 @@ function db(bool $showError = true): PDO
             throw $ex;
         }
         public_start('Database not ready');
-        echo '<div class="flash err"><strong>Cannot connect to the database.</strong><br>'
-           . e($ex->getMessage()) . '</div>'
-           . '<p>Check the settings in <code>config.php</code>, then run the '
-           . '<a href="setup.php">setup page</a> to create the tables.</p>';
+        echo '<div class="wrap"><div class="card authcard narrow dbnotice" role="alert">'
+           . '<span class="dbnotice-ico" aria-hidden="true">!</span>'
+           . '<h1>Cannot connect to the database</h1>'
+           . '<p class="dbnotice-what">Check that MySQL/MariaDB is running and that the settings in <code>config.php</code> are right, then run the <a href="setup.php">setup page</a> once to create the tables.</p>'
+           . '<p class="dbnotice-raw"><span>Server said</span><code>' . e($ex->getMessage()) . '</code></p>'
+           . '<div class="dbnotice-actions"><a class="btn" href="">Try again</a><a class="btn ghost" href="setup.php">Open setup</a></div>'
+           . '</div></div>';
         public_end();
         exit;
     }
@@ -524,8 +528,8 @@ function html_head(string $title): void
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="<?= FONT_LINK ?>">
-<link rel="stylesheet" href="assets/style.css?v=3">
-<script src="assets/app.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=6">
+<script src="assets/app.js?v=6" defer></script>
 </head>
 <?php
 }

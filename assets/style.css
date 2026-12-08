@@ -129,8 +129,28 @@ h3 {
   top: 0;
   height: 100vh;
   overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   display: flex;
-  flex-direction: column
+  flex-direction: column;
+  transition: width .3s var(--ease), flex-basis .3s var(--ease), padding .3s var(--ease),
+    border-width .3s var(--ease), opacity .2s ease, transform .3s var(--ease)
+}
+
+.side::-webkit-scrollbar {
+  display: none
+}
+
+.side.is-collapsed {
+  width: 0;
+  flex: 0 0 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-16px)
 }
 
 .brand {
@@ -217,6 +237,7 @@ h3 {
 }
 
 .me {
+  position: relative;
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--sea);
@@ -227,12 +248,18 @@ h3 {
 
 .me-who {
   display: flex;
+  width: 100%;
   gap: 10px;
   align-items: center;
-  text-decoration: none;
+  text-align: left;
+  font: inherit;
   color: var(--ink);
   padding: 6px;
-  border-radius: 12px
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .me-who:hover {
@@ -265,6 +292,47 @@ h3 {
 
 .me form {
   margin: 0
+}
+
+.me-menu {
+  position: absolute;
+  z-index: 90;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 6px;
+  border: 1px solid var(--sea);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 12px 30px rgba(58, 34, 30, .18)
+}
+
+.me-menu a,
+.me-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer
+}
+
+.me-menu a:hover,
+.me-menu button:hover {
+  background: rgba(179, 25, 31, .07)
+}
+
+.me-menu .ico {
+  color: var(--red);
+  width: 18px;
+  height: 18px
 }
 
 .linkbtn {
@@ -300,7 +368,54 @@ h3 {
   flex: 1;
   min-width: 0;
   padding: 30px clamp(18px, 3.2vw, 44px) 64px;
-  max-width: 1240px
+  max-width: 1240px;
+  transition: max-width .3s var(--ease)
+}
+
+.main.sidebar-expanded {
+  max-width: 100%
+}
+
+.sidebar-toggle {
+  position: fixed;
+  z-index: 80;
+  top: 50%;
+  left: 242px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 50px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid var(--glass-line);
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+  background: var(--glass-strong);
+  color: var(--red);
+  box-shadow: 0 8px 20px rgba(110, 11, 16, .12);
+  cursor: pointer;
+  transition: left .3s var(--ease), background .2s ease, box-shadow .2s ease
+}
+
+.sidebar-toggle:hover {
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(110, 11, 16, .2)
+}
+
+.sidebar-toggle .ico {
+  width: 20px;
+  height: 20px;
+  transition: transform .3s var(--ease)
+}
+
+.sidebar-toggle.is-collapsed {
+  left: 0;
+  border-left: 1px solid var(--glass-line);
+  border-radius: 0 12px 12px 0
+}
+
+.sidebar-toggle.is-collapsed .ico {
+  transform: rotate(180deg)
 }
 
 .head {
@@ -1198,6 +1313,35 @@ ul.plain li {
 
 .password-field input {
   padding-right: 46px
+}
+
+.password-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .8rem
+}
+
+.password-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  color: #B42318
+}
+
+.password-checklist li[hidden],
+.password-checklist[hidden] {
+  display: none
+}
+
+.password-checklist-icon {
+  flex: 0 0 1em;
+  font-weight: 700;
+  text-align: center
 }
 
 .password-toggle {
@@ -6265,9 +6409,24 @@ body>#root>p.muted {
     justify-content: space-between;
     gap: 12px;
     padding: 10px 14px;
+    overflow: visible;
     background: rgba(255, 255, 255, .8);
     -webkit-backdrop-filter: none;
     backdrop-filter: none
+  }
+
+  .side.is-collapsed {
+    width: auto;
+    flex: none;
+    padding: 10px 14px;
+    border-right-width: 1px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none
+  }
+
+  .sidebar-toggle {
+    display: none
   }
 
   .side .brand {
@@ -6275,10 +6434,19 @@ body>#root>p.muted {
   }
 
   .side .me {
+    position: relative;
     margin: 0;
     padding: 0;
     border: 0;
     gap: 6px
+  }
+
+  .side .me-menu {
+    top: calc(100% + 8px);
+    right: 0;
+    bottom: auto;
+    left: auto;
+    width: min(240px, calc(100vw - 28px))
   }
 
   .side .me-who strong,
@@ -6390,7 +6558,6 @@ body>#root>p.muted {
 @keyframes bnRings { from { transform: scale(1) } to { transform: scale(1.08) } }
 @keyframes bnLine { from { background-position: 0 100%, 0 100% } to { background-position: 0 100%, 0 100% } }
 
-.bn-hero { display: block }
 
 .bn-simple {
   position: relative;
@@ -6535,4 +6702,341 @@ body>#root>p.muted {
     bottom: 10px;
     transform-origin: 0 50%
   }
+}
+
+
+/* ==========================================================================
+   SIZE-UP LAYER — public pages (landing, login, sign up) run about 30 % larger
+   and use nearly the full screen width.  Phones keep their compact sizes.
+   ========================================================================== */
+@media (min-width:901px) {
+
+  /* ---- header ---- */
+  .pubhead { padding-top: 16px }
+
+  .pubhead .pubbar {
+    max-width: min(1800px, calc(100% - 56px));
+    min-height: 86px;
+    padding: 0 18px 0 26px
+  }
+
+  .pubhead.scrolled .pubbar { min-height: 74px }
+
+  .pubhead .wmsu-link { width: 60px; height: 60px }
+  .pubhead .brand { gap: 14px; font-size: 26px }
+  .pubhead .brand .logo { width: 52px; height: 52px; border-radius: 15px; font-size: 24px }
+  .pubidentity { gap: 14px }
+
+  .pubnav { gap: 8px }
+  .pubnav a:not(.btn) { padding: 0 20px; min-height: 52px; font-size: 18px }
+  .pubnav a:not(.btn)::after { left: 20px; right: 20px; bottom: 9px; height: 3px }
+  .pubnav .btn { min-height: 56px; padding: 0 34px; font-size: 18px; margin-left: 8px }
+
+  /* ---- page shell ---- */
+  .wrap.bn {
+    max-width: min(1800px, 100%);
+    padding-inline: clamp(20px, 3vw, 56px);
+    gap: clamp(22px, 2.4vw, 36px);
+    padding-top: clamp(16px, 2.4vw, 34px);
+    padding-bottom: clamp(70px, 8vw, 130px)
+  }
+
+  .bn>section { scroll-margin-top: 120px }
+
+  .bn-panel { padding: clamp(32px, 3.8vw, 58px); border-radius: clamp(30px, 3.4vw, 46px) }
+
+  /* ---- type ---- */
+  .bn-eyebrow { gap: 11px; margin-bottom: 24px; padding: 11px 20px 11px 16px; font-size: 14.5px }
+  .bn-eyebrow i { width: 10px; height: 10px }
+  .bn-title { margin-bottom: 20px; font-size: clamp(2.9rem, 5.6vw, 5rem) }
+  .bn-sub { max-width: 58ch; font-size: clamp(17px, 1.6vw, 21px) }
+  .bn-head { padding: 12px 6px 8px }
+
+  /* ---- buttons / icons ---- */
+  .bn-btn { min-height: 64px; padding: 0 40px; font-size: 18.5px; gap: 10px }
+  .bn-btn.sm { min-height: 56px; padding: 0 34px; font-size: 17.5px }
+  .bn-actions { gap: 16px }
+  .bn-ico { width: 62px; height: 62px; border-radius: 20px }
+  .bn-ico .ico { width: 29px; height: 29px }
+  .bn-ico.big { width: 84px; height: 84px; border-radius: 26px }
+  .bn-ico.big .ico { width: 38px; height: 38px }
+
+  /* ---- hero ---- */
+  .bn-hero-main { min-height: clamp(580px, 54vw, 800px); padding: clamp(34px, 5vw, 92px); gap: clamp(30px, 5vw, 90px) }
+  .bn-hero-copy h1 { font-size: clamp(3.4rem, 7.2vw, 7rem) }
+  .bn-ledger { max-width: 640px; padding: clamp(26px, 2.8vw, 40px); border-radius: 36px }
+  .bn-ledger-top { font-size: 18px }
+  .bn-ledger-top em { font-size: 15px; padding: 6px 14px }
+  .bn-ledger-num { font-size: clamp(3.4rem, 5.2vw, 5rem); margin: 12px 0 22px }
+  .bn-meter { height: 13px }
+  .bn-ledger-rows>div { padding: 14px 0; font-size: 18.5px }
+  .bn-ledger-req>div { padding: 15px 20px; border-radius: 22px; column-gap: 16px }
+  .bn-ledger-req strong { font-size: 18px }
+  .bn-ledger-req small { font-size: 15px }
+
+  .bn-fee, .bn-split { min-height: 320px; gap: 10px }
+  .bn-fee small, .bn-split small { font-size: 14.5px }
+  .bn-fee strong, .bn-split strong { font-size: clamp(3.8rem, 6vw, 5.8rem) }
+  .bn-fee span, .bn-split span { font-size: 18px }
+  .bn-intro { gap: 28px }
+  .bn-intro p { font-size: clamp(18px, 1.9vw, 24px) }
+  .bn-points { gap: 14px 32px; font-size: 17.5px }
+
+  /* ---- features ---- */
+  .bn-why-center { min-height: 580px; gap: 8px }
+  .bn-why-center p { font-size: clamp(17px, 1.6vw, 21px); margin-bottom: 28px }
+  .bn-card { padding: 32px; gap: 12px; border-radius: 34px }
+  .bn-card h3 { font-size: 1.42rem }
+  .bn-card p { font-size: 17px }
+
+  /* ---- steps ---- */
+  .bn-agenda { gap: 30px }
+  .bn-carousel { height: clamp(380px, 36vw, 480px) }
+  .bn-slide { width: min(660px, 78%); padding: 40px 44px; border-radius: 38px; gap: 14px }
+  .bn-slide h3 { font-size: clamp(2.3rem, 3.4vw, 3.1rem) }
+  .bn-slide p { font-size: 19px; max-width: 40ch }
+  .bn-step { font-size: 7rem; top: 14px; right: 32px }
+  .bn-round { width: 62px; height: 62px }
+  .bn-chev { width: 12px; height: 12px }
+  .bn-dots { gap: 11px }
+  .bn-dots button { width: 13px; height: 13px }
+  .bn-dots button.on { width: 42px }
+
+  /* ---- fees ---- */
+  .bn-checks { gap: 18px; margin: 24px 0 32px }
+  .bn-checks li { font-size: 18.5px; gap: 15px }
+  .bn-checks .ico { width: 30px; height: 30px; padding: 5px }
+  .bn-price strong { font-size: clamp(3.8rem, 6.2vw, 5.8rem) }
+  .bn-price span { font-size: 18px }
+  .bn-seg button { padding: 12px 22px; font-size: 16.5px }
+  .bn-donut { width: min(290px, 46vw) }
+  .bn-donut small { font-size: 13.5px }
+  .bn-donut strong { font-size: 2.2rem }
+  .bn-split-list { gap: 20px }
+  .bn-split-list dt { font-size: 17px }
+  .bn-split-list dd { font-size: 1.9rem }
+  .bn-note { font-size: 15px }
+
+  /* ---- mosaic ---- */
+  .bn-mosaic { grid-auto-rows: clamp(170px, 18vw, 250px) }
+  .bn-mtile { padding: 28px; border-radius: 36px }
+  .bn-mcap b { font-size: clamp(1.6rem, 2.4vw, 2.2rem) }
+  .bn-mtile.crimson .bn-mcap b { font-size: clamp(2.2rem, 3.6vw, 3.2rem) }
+  .bn-mcap small { font-size: 16px }
+
+  /* ---- decision trail ---- */
+  .bn-tag { font-size: 14px; padding: 9px 18px }
+  .bn-msg { width: min(100%, 1040px); padding: 24px 32px 24px 26px; gap: 24px; border-radius: 36px }
+  .bn-msg p { font-size: 17.5px }
+  .bn-avatar { width: 66px; height: 66px }
+  .bn-thread::before { left: 58px }
+
+  /* ---- join ---- */
+  .bn-field { gap: 12px; margin: 30px 0 10px }
+  .bn-field span { font-size: 14.5px }
+  .bn-field input { min-height: 70px; padding: 0 30px; font-size: 19px }
+  .bn-hint { font-size: 16.5px; min-height: 30px }
+  .bn-tile { min-height: 230px; padding: 28px; border-radius: 36px }
+  .bn-tile>.ico { width: 48px; height: 48px; padding: 11px; border-radius: 16px; top: 24px; left: 28px }
+  .bn-tile b { font-size: 1.95rem }
+  .bn-tile small { font-size: 16px }
+
+  /* ---- FAQ ---- */
+  .bn-acc-item button { font-size: 1.32rem; padding: 26px 6px }
+  .bn-acc-item button i { width: 42px; height: 42px }
+  .bn-acc-item button i::before, .bn-acc-item button i::after { width: 16px; height: 2.5px }
+  .bn-acc-body p { font-size: 18px; padding-bottom: 26px }
+  .bn-faq-art { min-height: 380px }
+  .bn-faq-art p { font-size: clamp(2.6rem, 4.4vw, 4rem) }
+
+  /* ---- footer ---- */
+  .pubfoot .wrap { max-width: min(1800px, 100%); padding-inline: clamp(20px, 3vw, 56px) }
+  .pubfoot { font-size: 17px }
+  .pubfoot nav a { font-size: 17px }
+  .pubfoot h4 { font-size: 14px }
+  .pubfoot .brand { font-size: 24px }
+  .foot-base { font-size: 15px }
+
+  /* ---- log in / sign up ---- */
+  .pubmain .authshell { max-width: min(1320px, 100%) }
+  .authside h2 { font-size: clamp(2.6rem, 4vw, 3.6rem) }
+  .authside p, .authside li { font-size: 18px }
+  .authcard { padding: clamp(34px, 3.4vw, 54px) }
+  .authcard h1 { font-size: clamp(2.4rem, 3.4vw, 3.2rem) }
+  .authcard>p.muted, .authcard label span { font-size: 16.5px }
+  .authcard input, .authcard select { min-height: 58px; font-size: 17.5px; padding-inline: 20px }
+  .authcard .btn { min-height: 60px; font-size: 18px }
+}
+
+/* phones and small tablets: same bento, just a little roomier than before */
+@media (max-width:900px) {
+  .bn-btn.sm { min-height: 46px }
+  .bn-title { font-size: clamp(2.2rem, 7.4vw, 3rem) }
+}
+
+/* ---- database error screen (React and PHP versions share these rules) ---- */
+.dbnotice { max-width: 620px; margin: clamp(24px, 6vw, 70px) auto; text-align: left; animation: bnUp .7s var(--ease) backwards }
+
+.dbnotice-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  font: 800 26px/1 var(--sans);
+  color: #fff;
+  background: var(--crimson-grad);
+  box-shadow: 0 14px 26px -12px rgba(179, 25, 31, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+  animation: bnPulse 2.4s infinite
+}
+
+.dbnotice-ico .ico { width: 26px; height: 26px }
+.dbnotice h1 { margin: 0 0 10px }
+.dbnotice-what { margin: 0 0 14px; font-weight: 600; color: var(--ink) }
+.dbnotice-steps { margin: 0 0 18px; padding-left: 1.2em; display: grid; gap: 8px; color: var(--ink-2); line-height: 1.55 }
+
+.dbnotice-raw {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(179, 25, 31, .07);
+  border: 1px solid rgba(179, 25, 31, .18)
+}
+
+.dbnotice-raw span { font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--red-lo) }
+.dbnotice-raw code { word-break: break-word; font-size: 13.5px; background: none; color: var(--ink) }
+.dbnotice-actions { display: flex; flex-wrap: wrap; gap: 12px }
+
+/* header fit: keep the links on one line and vertically centred; tablet-landscape gets a middle size */
+.pubnav { align-items: center }
+.pubnav a:not(.btn) { display: inline-flex; align-items: center; white-space: nowrap }
+
+@media (min-width:901px) and (max-width:1199px) {
+  .pubhead .pubbar { min-height: 76px; padding: 0 14px 0 20px }
+  .pubhead .wmsu-link { width: 48px; height: 48px }
+  .pubhead .brand { font-size: 21px; gap: 10px }
+  .pubhead .brand .logo { width: 42px; height: 42px; font-size: 20px }
+  .pubnav { gap: 2px }
+  .pubnav a:not(.btn) { padding: 0 12px; min-height: 44px; font-size: 16px }
+  .pubnav a:not(.btn)::after { left: 12px; right: 12px }
+  .pubnav .btn { min-height: 48px; padding: 0 24px; font-size: 16px; margin-left: 4px }
+}
+
+@media (min-width:901px) {
+  .pubmain .authshell { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); margin-block: clamp(28px, 4vw, 60px) }
+  .authcard p.muted.small { margin-top: 24px }
+}
+
+
+/* ==========================================================================
+   LOG-IN POP-UP — blurred backdrop, glass card, two short fades and nothing else
+   ========================================================================== */
+@keyframes mFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes mRise { from { opacity: 0; transform: translateY(12px) scale(.985) } to { opacity: 1; transform: none } }
+
+.modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 4vw, 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(31, 29, 28, .32);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  animation: mFade .2s ease-out
+}
+
+.modal-root.leaving { opacity: 0; transition: opacity .16s ease-in }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .modal-root { background: rgba(31, 29, 28, .62) }
+}
+
+.modal-card {
+  position: relative;
+  width: min(100%, 440px);
+  margin: auto;
+  padding: clamp(26px, 4vw, 38px);
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .86));
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 40px 90px -30px rgba(31, 29, 28, .6), 0 0 0 1px rgba(110, 11, 16, .08);
+  animation: mRise .24s var(--ease)
+}
+
+.modal-card form { gap: 14px }
+.modal-card h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 1.95rem); line-height: 1.1; letter-spacing: -.02em }
+.modal-card .muted { margin: 0 }
+
+.modal-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  font: 800 22px/1 var(--sans);
+  color: #fff;
+  background: var(--crimson-grad);
+  box-shadow: 0 12px 24px -12px rgba(179, 25, 31, .75), inset 0 1px 0 rgba(255, 255, 255, .35)
+}
+
+.modal-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--ink-2);
+  background: rgba(31, 29, 28, .05);
+  border: 0;
+  transition: background .2s, color .2s
+}
+
+.modal-x:hover { background: rgba(179, 25, 31, .12); color: var(--red-lo) }
+.modal-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round }
+
+.modal-row { display: flex; justify-content: flex-end; margin-top: -4px }
+
+.modal-link {
+  padding: 2px 0;
+  font: 600 14px/1.3 var(--sans);
+  color: var(--red);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color .2s, color .2s
+}
+
+.modal-link:hover:not(:disabled) { color: var(--red-lo); text-decoration-color: currentColor }
+.modal-link:disabled { opacity: .5; cursor: default }
+
+.modal-foot { margin-top: 4px !important; text-align: center }
+.modal-code { letter-spacing: .5em; text-align: center; font-size: 1.3rem; font-variant-numeric: tabular-nums }
+
+.modal-card :focus-visible { outline: 3px solid var(--deep); outline-offset: 2px }
+
+@media (min-width:901px) {
+  .modal-card { width: min(100%, 500px); padding: 44px; border-radius: 34px }
+  .modal-card input { min-height: 56px; font-size: 17px }
+  .modal-card .btn { min-height: 58px; font-size: 17px }
+  .modal-mark { width: 56px; height: 56px; font-size: 26px }
+}
+
+@media (max-width:480px) {
+  .modal-root { align-items: end; padding: 12px }
+  .modal-card { border-radius: 26px 26px 20px 20px }
 }

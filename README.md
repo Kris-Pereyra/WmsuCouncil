@@ -29,6 +29,8 @@ Useful settings (environment variables): `API_PORT` (default 8000), `WEB_PORT` (
 
 First run: edit the database credentials in `config.php`, then open `http://127.0.0.1:8000/setup.php` once (delete it afterwards). The first database connection also runs the additive migration.
 
+New passwords must be at least 8 characters and include an uppercase letter, a lowercase letter, a number, and a special character. This is enforced during setup, signup, password reset, and password changes.
+
 How it fits together:
 
 - `src/` — the React app. Every old `*.php` page is one screen (hash routes such as `#/payments`, `#/crud/budget`).

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { useApi, useForm, usePageTitle, useSubmit } from '../hooks.js';
 import { useSession } from '../session.jsx';
-import { Async, Avatar, ErrorList, Empty, Icon, PasswordField, Pill, money } from '../components/ui.jsx';
+import { Async, Avatar, ErrorList, Empty, Icon, PasswordChecklist, PasswordField, Pill, money } from '../components/ui.jsx';
 
 const PHOTO_NOTE = 'JPG, PNG or WebP, up to 2 MB. It is cropped to a square.';
 
@@ -219,6 +219,7 @@ export default function Profile() {
                       <PasswordField label="new password" {...pw.bind('new')} minLength={8} maxLength={72} required autoComplete="new-password" /></label>
                     <label><span>Repeat new password</span>
                       <PasswordField label="repeated new password" {...pw.bind('new2')} minLength={8} maxLength={72} required autoComplete="new-password" /></label>
+                    <PasswordChecklist password={pw.values.new} />
                     <div><button className="btn" type="submit" disabled={busy}>Change password</button></div>
                   </form>
                 </section>
