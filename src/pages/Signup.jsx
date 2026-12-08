@@ -2,7 +2,7 @@ import { api } from '../api.js';
 import { Link } from '../router.jsx';
 import { useSession } from '../session.jsx';
 import { useApi, useForm, usePageTitle, useSubmit } from '../hooks.js';
-import { ErrorList, FlashBox, Icon, PasswordField } from '../components/ui.jsx';
+import { ErrorList, FlashBox, Icon, PasswordChecklist, PasswordField } from '../components/ui.jsx';
 import { LoginLink } from '../components/AuthModal.jsx';
 
 const EMPTY = {
@@ -91,10 +91,10 @@ export default function Signup({ query }) {
             <input type="email" {...bind('email')} required placeholder={`yourname${config.allowedEmailDomain}`} />
             <small>Must end with {config.allowedEmailDomain}</small></label>
           <label><span>Password <b>*</b></span>
-            <PasswordField label="password" {...bind('password')} minLength={8} maxLength={72} required autoComplete="new-password" />
-            <small>At least 8 characters</small></label>
+            <PasswordField label="password" {...bind('password')} minLength={8} maxLength={72} required autoComplete="new-password" /></label>
           <label><span>Confirm password <b>*</b></span>
             <PasswordField label="confirm password" {...bind('password2')} minLength={8} maxLength={72} required autoComplete="new-password" /></label>
+          <PasswordChecklist className="wide" password={values.password} />
           <div className="actions wide">
             <button className="btn" type="submit" disabled={busy}>Send verification code</button>
             <LoginLink className="btn ghost">I already have an account</LoginLink>

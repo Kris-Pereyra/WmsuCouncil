@@ -47,15 +47,17 @@ if (is_post()) {
         $st->execute([$user['account_id']]);
         if (!password_verify($cur, (string)$st->fetchColumn())) {
             $errors[] = 'Your current password is not correct.';
-        } elseif (strlen($new) < 8 || strlen($new) > 72) {
-            $errors[] = 'New password must be 8 to 72 characters long.';
-        } elseif (!hash_equals($new, $new2)) {
-            $errors[] = 'The two new passwords do not match.';
         } else {
-            $pdo->prepare('UPDATE user_account SET password_hash = ? WHERE account_id = ?')
-                ->execute([password_hash($new, PASSWORD_DEFAULT), $user['account_id']]);
-            session_regenerate_id(true);
-            done('Password changed.', ['csrf' => csrf()]);
+            $errors = password_policy_errors($new);
+            if (!hash_equals($new, $new2)) {
+                $errors[] = 'The two new passwords do not match.';
+            }
+            if (!$errors) {
+                $pdo->prepare('UPDATE user_account SET password_hash = ? WHERE account_id = ?')
+                    ->execute([password_hash($new, PASSWORD_DEFAULT), $user['account_id']]);
+                session_regenerate_id(true);
+                done('Password changed.', ['csrf' => csrf()]);
+            }
         }
         errors_out($errors);
     }

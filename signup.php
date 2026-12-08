@@ -53,9 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($phone === null) {
         $errors[] = 'Enter a Philippine mobile number such as 0917 123 4567.';
     }
-    if (strlen($pass) < 8 || strlen($pass) > 72) {
-        $errors[] = 'Password must be 8 to 72 characters long.';
-    } elseif (!hash_equals($pass, $pass2)) {
+    $errors = array_merge($errors, password_policy_errors($pass));
+    if (!hash_equals($pass, $pass2)) {
         $errors[] = 'The two passwords do not match.';
     }
 
@@ -169,8 +168,8 @@ public_start('Sign up');
       <label class="wide"><span>School email <b>*</b></span>
         <input type="email" name="email" required placeholder="yourname<?= e(ALLOWED_EMAIL_DOMAIN) ?>" value="<?= e($f['email']) ?>">
         <small>Must end with <?= e(ALLOWED_EMAIL_DOMAIN) ?></small></label>
-      <label><span>Password <b>*</b></span><span class="password-field"><input type="password" name="password" minlength="8" maxlength="72" required autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></span><small>At least 8 characters</small></label>
-      <label><span>Confirm password <b>*</b></span><span class="password-field"><input type="password" name="password2" minlength="8" maxlength="72" required autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show confirm password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></span></label>
+      <label><span>Password <b>*</b></span><span class="password-field"><input type="password" name="password" minlength="8" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).+" title="Use at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a special character." required autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></span><small>At least 8 characters, with uppercase and lowercase letters, a number, and a special character.</small></label>
+      <label><span>Confirm password <b>*</b></span><span class="password-field"><input type="password" name="password2" minlength="8" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).+" title="Use at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a special character." required autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show confirm password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></span></label>
       <div class="actions wide">
         <button class="btn" type="submit">Send verification code</button>
         <a class="btn ghost" href="login.php">I already have an account</a>

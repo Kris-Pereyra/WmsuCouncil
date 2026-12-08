@@ -129,8 +129,28 @@ h3 {
   top: 0;
   height: 100vh;
   overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   display: flex;
-  flex-direction: column
+  flex-direction: column;
+  transition: width .3s var(--ease), flex-basis .3s var(--ease), padding .3s var(--ease),
+    border-width .3s var(--ease), opacity .2s ease, transform .3s var(--ease)
+}
+
+.side::-webkit-scrollbar {
+  display: none
+}
+
+.side.is-collapsed {
+  width: 0;
+  flex: 0 0 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-16px)
 }
 
 .brand {
@@ -217,6 +237,7 @@ h3 {
 }
 
 .me {
+  position: relative;
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--sea);
@@ -227,12 +248,18 @@ h3 {
 
 .me-who {
   display: flex;
+  width: 100%;
   gap: 10px;
   align-items: center;
-  text-decoration: none;
+  text-align: left;
+  font: inherit;
   color: var(--ink);
   padding: 6px;
-  border-radius: 12px
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .me-who:hover {
@@ -265,6 +292,47 @@ h3 {
 
 .me form {
   margin: 0
+}
+
+.me-menu {
+  position: absolute;
+  z-index: 90;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 6px;
+  border: 1px solid var(--sea);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 12px 30px rgba(58, 34, 30, .18)
+}
+
+.me-menu a,
+.me-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer
+}
+
+.me-menu a:hover,
+.me-menu button:hover {
+  background: rgba(179, 25, 31, .07)
+}
+
+.me-menu .ico {
+  color: var(--red);
+  width: 18px;
+  height: 18px
 }
 
 .linkbtn {
@@ -300,7 +368,54 @@ h3 {
   flex: 1;
   min-width: 0;
   padding: 30px clamp(18px, 3.2vw, 44px) 64px;
-  max-width: 1240px
+  max-width: 1240px;
+  transition: max-width .3s var(--ease)
+}
+
+.main.sidebar-expanded {
+  max-width: 100%
+}
+
+.sidebar-toggle {
+  position: fixed;
+  z-index: 80;
+  top: 50%;
+  left: 242px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 50px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid var(--glass-line);
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+  background: var(--glass-strong);
+  color: var(--red);
+  box-shadow: 0 8px 20px rgba(110, 11, 16, .12);
+  cursor: pointer;
+  transition: left .3s var(--ease), background .2s ease, box-shadow .2s ease
+}
+
+.sidebar-toggle:hover {
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(110, 11, 16, .2)
+}
+
+.sidebar-toggle .ico {
+  width: 20px;
+  height: 20px;
+  transition: transform .3s var(--ease)
+}
+
+.sidebar-toggle.is-collapsed {
+  left: 0;
+  border-left: 1px solid var(--glass-line);
+  border-radius: 0 12px 12px 0
+}
+
+.sidebar-toggle.is-collapsed .ico {
+  transform: rotate(180deg)
 }
 
 .head {
@@ -1198,6 +1313,35 @@ ul.plain li {
 
 .password-field input {
   padding-right: 46px
+}
+
+.password-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .8rem
+}
+
+.password-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  color: #B42318
+}
+
+.password-checklist li[hidden],
+.password-checklist[hidden] {
+  display: none
+}
+
+.password-checklist-icon {
+  flex: 0 0 1em;
+  font-weight: 700;
+  text-align: center
 }
 
 .password-toggle {
@@ -6265,9 +6409,24 @@ body>#root>p.muted {
     justify-content: space-between;
     gap: 12px;
     padding: 10px 14px;
+    overflow: visible;
     background: rgba(255, 255, 255, .8);
     -webkit-backdrop-filter: none;
     backdrop-filter: none
+  }
+
+  .side.is-collapsed {
+    width: auto;
+    flex: none;
+    padding: 10px 14px;
+    border-right-width: 1px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none
+  }
+
+  .sidebar-toggle {
+    display: none
   }
 
   .side .brand {
@@ -6275,10 +6434,19 @@ body>#root>p.muted {
   }
 
   .side .me {
+    position: relative;
     margin: 0;
     padding: 0;
     border: 0;
     gap: 6px
+  }
+
+  .side .me-menu {
+    top: calc(100% + 8px);
+    right: 0;
+    bottom: auto;
+    left: auto;
+    width: min(240px, calc(100vw - 28px))
   }
 
   .side .me-who strong,

@@ -8,6 +8,7 @@ require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/mail.php';
 require_once __DIR__ . '/migrate.php';
+require_once __DIR__ . '/password.php';
 
 const AVATAR_DIR       = __DIR__ . '/../uploads/avatars';
 const AVATAR_MAX_BYTES = 2 * 1024 * 1024;    
@@ -527,8 +528,8 @@ function html_head(string $title): void
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="<?= FONT_LINK ?>">
-<link rel="stylesheet" href="assets/style.css?v=3">
-<script src="assets/app.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=6">
+<script src="assets/app.js?v=6" defer></script>
 </head>
 <?php
 }

@@ -3,7 +3,7 @@ import { api } from '../api.js';
 import { Link, navigate, parseHash } from '../router.jsx';
 import { useSession } from '../session.jsx';
 import { useForm, useSubmit } from '../hooks.js';
-import { ErrorList, FlashBox, PasswordField } from './ui.jsx';
+import { ErrorList, FlashBox, PasswordChecklist, PasswordField } from './ui.jsx';
 
 // Log in is a pop-up now (there is no log-in page). Any link or button can open it with <LoginLink>,
 // and the old "#/login" address (used by redirects and the "please log in" guard) opens it over the home page.
@@ -185,6 +185,7 @@ function LoginModal({ next, onClose, onHide }) {
               <PasswordField label="new password" {...reset.bind('password')} required minLength={8} maxLength={72} autoComplete="new-password" /></label>
             <label><span>Repeat new password</span>
               <PasswordField label="new password again" {...reset.bind('password2')} required minLength={8} maxLength={72} autoComplete="new-password" /></label>
+            <PasswordChecklist password={reset.values.password} />
             <button className="btn block" type="submit" disabled={sReset.busy}>{sReset.busy ? 'Saving…' : 'Reset password'}</button>
             <p className="muted small modal-foot">
               <button type="button" className="modal-link" onClick={() => sendCode()} disabled={sSend.busy}>Send a new code</button>

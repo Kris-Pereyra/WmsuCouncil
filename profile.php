@@ -50,16 +50,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $st->execute([$user['account_id']]);
         if (!password_verify($cur, (string)$st->fetchColumn())) {
             $errors[] = 'Your current password is not correct.';
-        } elseif (strlen($new) < 8 || strlen($new) > 72) {
-            $errors[] = 'New password must be 8 to 72 characters long.';
-        } elseif (!hash_equals($new, $new2)) {
-            $errors[] = 'The two new passwords do not match.';
         } else {
-            $pdo->prepare('UPDATE user_account SET password_hash = ? WHERE account_id = ?')
-                ->execute([password_hash($new, PASSWORD_DEFAULT), $user['account_id']]);
-            session_regenerate_id(true);
-            flash('ok', 'Password changed.');
-            redirect('profile.php');
+            $errors = password_policy_errors($new);
+            if (!hash_equals($new, $new2)) {
+                $errors[] = 'The two new passwords do not match.';
+            }
+            if (!$errors) {
+                $pdo->prepare('UPDATE user_account SET password_hash = ? WHERE account_id = ?')
+                    ->execute([password_hash($new, PASSWORD_DEFAULT), $user['account_id']]);
+                session_regenerate_id(true);
+                flash('ok', 'Password changed.');
+                redirect('profile.php');
+            }
         }
     }
 }
@@ -156,8 +158,8 @@ page_start('My profile', 'profile');
       <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
       <input type="hidden" name="do" value="password">
       <label><span>Current password</span><span class="password-field"><input type="password" name="current" required autocomplete="current-password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show current password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></span></label>
-      <label><span>New password</span><span class="password-field"><input type="password" name="new" minlength="8" maxlength="72" required autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show new password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></span></label>
-      <label><span>Repeat new password</span><span class="password-field"><input type="password" name="new2" minlength="8" maxlength="72" required autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show repeated new password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></span></label>
+      <label><span>New password</span><span class="password-field"><input type="password" name="new" minlength="8" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).+" title="Use at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a special character." required autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show new password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></span><small>At least 8 characters, with uppercase and lowercase letters, a number, and a special character.</small></label>
+      <label><span>Repeat new password</span><span class="password-field"><input type="password" name="new2" minlength="8" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).+" title="Use at least 8 characters, including an uppercase letter, a lowercase letter, a number, and a special character." required autocomplete="new-password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show repeated new password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></span></label>
       <div><button class="btn" type="submit">Change password</button></div>
     </form>
   </section>

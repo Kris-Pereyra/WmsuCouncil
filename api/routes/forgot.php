@@ -86,8 +86,8 @@ if ($do === 'reset') {
     $pass2 = (string)($_POST['password2'] ?? '');
 
     $errors = [];
-    if (strlen($pass) < 8 || strlen($pass) > 72) $errors[] = 'Password must be 8 to 72 characters long.';
-    elseif (!hash_equals($pass, $pass2)) $errors[] = 'The two passwords do not match.';
+    $errors = array_merge($errors, password_policy_errors($pass));
+    if (!hash_equals($pass, $pass2)) $errors[] = 'The two passwords do not match.';
     if ($errors) errors_out($errors);
 
     if ((int)$r['exp'] < time()) {

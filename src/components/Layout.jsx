@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, navigate, useRoute } from '../router.jsx';
 import { useSession } from '../session.jsx';
 import { useBodyClass } from '../hooks.js';
@@ -104,6 +104,10 @@ function NavLink({ to, active, icon, children }) {
 export function AppShell({ children }) {
   const { user, nav, pending, signOut } = useSession();
   const { path } = useRoute();
+  const [sidebarHidden, setSidebarHidden] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef(null);
+  const accountButtonRef = useRef(null);
   useBodyClass('');
   const on = (p) => path === p || path.startsWith(p + '/');
   const level = user?.level;
@@ -111,15 +115,46 @@ export function AppShell({ children }) {
   const adminOrMayor = level === 'admin' || level === 'mayor';
 
   // keep the page at the top and the focus sensible after each navigation
-  useEffect(() => { window.scrollTo(0, 0); }, [path]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    setAccountMenuOpen(false);
+  }, [path]);
+
+  useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 900px)');
+    const keepMobileNavigationVisible = () => {
+      if (mobile.matches) setSidebarHidden(false);
+    };
+    keepMobileNavigationVisible();
+    mobile.addEventListener('change', keepMobileNavigationVisible);
+    return () => mobile.removeEventListener('change', keepMobileNavigationVisible);
+  }, []);
+
+  useEffect(() => {
+    if (!accountMenuOpen) return undefined;
+    const onPointerDown = (event) => {
+      if (!accountMenuRef.current?.contains(event.target)) setAccountMenuOpen(false);
+    };
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setAccountMenuOpen(false);
+        accountButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [accountMenuOpen]);
 
   return (
     <>
-      <aside className="side">
+      <aside className={`side${sidebarHidden ? ' is-collapsed' : ''}`} inert={sidebarHidden}>
         <Link className="brand" to="/dashboard"><span className="logo">₱</span><span>Council Funds<small>Student council finance</small></span></Link>
         <nav aria-label="Main">
           <NavLink to="/dashboard" active={on('/dashboard')} icon="home">Dashboard</NavLink>
-          <NavLink to="/profile" active={on('/profile')} icon="user">My profile</NavLink>
           <NavLink to="/announcements" active={on('/announcements')} icon="bell">Announcements</NavLink>
           <NavLink to="/payments" active={on('/payments')} icon="receipt">{staff ? 'Payments' : 'My payments'}</NavLink>
           {staff && (
@@ -143,17 +178,28 @@ export function AppShell({ children }) {
             </>
           )}
         </nav>
-        <div className="me">
-          <Link className="me-who" to="/profile">
+        <div className="me" ref={accountMenuRef}>
+          <button ref={accountButtonRef} className="me-who" type="button" aria-expanded={accountMenuOpen}
+            aria-controls="account-menu" onClick={() => setAccountMenuOpen((open) => !open)}>
             <Avatar name={user.name} photo={user.profile_photo} />
             <span><strong>{user.name}</strong><Pill kind={user.level}>{user.label}</Pill></span>
-          </Link>
-          <form onSubmit={(e) => { e.preventDefault(); signOut(); }}>
-            <button className="linkbtn" type="submit"><Icon name="logout" />Log out</button>
-          </form>
+          </button>
+          {accountMenuOpen && (
+            <div className="me-menu" id="account-menu">
+              <Link to="/profile" onClick={() => setAccountMenuOpen(false)}><Icon name="user" />Profile</Link>
+              <form onSubmit={(e) => { e.preventDefault(); setAccountMenuOpen(false); signOut(); }}>
+                <button type="submit"><Icon name="logout" />Log out</button>
+              </form>
+            </div>
+          )}
         </div>
       </aside>
-      <main className="main">
+      <main className={`main${sidebarHidden ? ' sidebar-expanded' : ''}`}>
+        <button className={`sidebar-toggle${sidebarHidden ? ' is-collapsed' : ''}`} type="button"
+          aria-label={sidebarHidden ? 'Show navigation sidebar' : 'Hide navigation sidebar'}
+          aria-expanded={!sidebarHidden} onClick={() => setSidebarHidden((hidden) => !hidden)}>
+          <Icon name="chevronLeft" />
+        </button>
         <FlashBox />
         {children}
       </main>
