@@ -9,11 +9,11 @@ const EMPTY = {
   year_level: '', school_year: '', contact_no: '', email: '', password: '', password2: '',
 };
 
-export default function Signup() {
+export default function Signup({ query }) {
   usePageTitle('Sign up');
   const { config } = useSession();
   const meta = useApi('meta');
-  const { values, set, bind } = useForm(EMPTY);
+  const { values, set, bind } = useForm({ ...EMPTY, email: query?.email || '' });
   const { errors, busy, run } = useSubmit();
 
   const colleges = meta.data?.colleges || [];

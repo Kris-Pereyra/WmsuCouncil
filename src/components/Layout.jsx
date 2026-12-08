@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, navigate, useRoute } from '../router.jsx';
 import { useSession } from '../session.jsx';
 import { useBodyClass } from '../hooks.js';
+import { useScrollState } from '../fx.js';
 import { Avatar, FlashBox, Icon, Pill } from './ui.jsx';
 
 /** Scroll to a section of the landing page (hash URLs are taken by the router, so plain #anchors can't be used). */
@@ -19,16 +20,40 @@ const parseHashPath = () => (window.location.hash.replace(/^#/, '').split('?')[0
 /* ------------------------------------------------------------------ public pages: landing, login, sign up, verify */
 export function PublicLayout({ children }) {
   const { user, config } = useSession();
+  const { path } = useRoute();
+  const [open, setOpen] = useState(false);          // mobile menu
+  const scrolled = useScrollState();                // header look + scroll progress bar
   useBodyClass('pub');
-  const jump = (id) => (e) => { e.preventDefault(); goSection(id); };
+
+  // The menu closes after every navigation and on Escape; the page behind it cannot scroll while it is open.
+  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    document.body.classList.add('navlock');
+    return () => { window.removeEventListener('keydown', onKey); document.body.classList.remove('navlock'); };
+  }, [open]);
+
+  const jump = (id) => (e) => { e.preventDefault(); setOpen(false); goSection(id); };
   return (
     <>
-      <header className="pubhead"><div className="wrap pubbar">
-        <Link className="brand" to="/"><span className="logo">₱</span><span>Council Funds</span></Link>
-        <nav className="pubnav" aria-label="Main">
+      <a className="skiplink" href="#main-content" onClick={(e) => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to content</a>
+      <div className="scrollprogress" aria-hidden="true" />
+      <header className={'pubhead' + (scrolled ? ' scrolled' : '')}><div className="wrap pubbar">
+        <div className="pubidentity">
+          <a className="wmsu-link" href="https://wmsu.edu.ph/" aria-label="Western Mindanao State University website" title="Visit WMSU website" />
+          <a className="brand" href="#/" onClick={jump('hero')}><span className="logo">₱</span><span>Council Funds</span></a>
+        </div>
+        <button type="button" className={'navtoggle' + (open ? ' on' : '')} aria-expanded={open} aria-controls="pubnav"
+          aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((v) => !v)}>
+          <span /><span /><span />
+        </button>
+        <nav id="pubnav" className={'pubnav' + (open ? ' open' : '')} aria-label="Main">
+          <a className="home-link" href="#/" onClick={jump('hero')}>Home</a>
           <a href="#/" onClick={jump('features')}>Features</a>
           <a href="#/" onClick={jump('how')}>How it works</a>
-          <a href="#/" onClick={jump('roles')}>Roles</a>
+          <a href="#/" onClick={jump('faq')}>FAQ</a>
           {user
             ? <Link className="btn" to="/dashboard">Open dashboard</Link>
             : <>
@@ -37,10 +62,34 @@ export function PublicLayout({ children }) {
               </>}
         </nav>
       </div></header>
-      <main className="pubmain">{children}</main>
+      {open && <div className="navscrim" onClick={() => setOpen(false)} aria-hidden="true" />}
+      <main className="pubmain" id="main-content" tabIndex={-1}>{children}</main>
       <footer className="pubfoot"><div className="wrap">
-        <span><strong>Council Funds</strong> &middot; Student council finance system</span>
-        <span>Sign-ups are limited to <code>{config.allowedEmailDomain}</code> email addresses.</span>
+        <div className="foot-grid">
+          <div className="foot-brand">
+            <Link className="brand" to="/"><span className="logo">₱</span><span>Council Funds</span></Link>
+            <p>Collections, budgets, projects and expenses of the student council in one transparent place.</p>
+          </div>
+          <nav aria-label="Explore">
+            <h4>Explore</h4>
+            <a href="#/" onClick={jump('features')}>Features</a>
+            <a href="#/" onClick={jump('how')}>How it works</a>
+            <a href="#/" onClick={jump('faq')}>Questions</a>
+          </nav>
+          <nav aria-label="Account">
+            <h4>Account</h4>
+            {user
+              ? <Link to="/dashboard">Dashboard</Link>
+              : <>
+                  <Link to="/login">Log in</Link>
+                  <Link to="/signup">Create an account</Link>
+                </>}
+          </nav>
+        </div>
+        <div className="foot-base">
+          <span>&copy; {new Date().getFullYear()} Council Funds &middot; Western Mindanao State University</span>
+          <span>Sign-ups are limited to <code>{config.allowedEmailDomain}</code> email addresses.</span>
+        </div>
       </div></footer>
     </>
   );
