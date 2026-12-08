@@ -3,6 +3,7 @@ import { Link, navigate, qs } from '../router.jsx';
 import { useSession } from '../session.jsx';
 import { usePageTitle } from '../hooks.js';
 import { Icon } from '../components/ui.jsx';
+import { LoginLink } from '../components/AuthModal.jsx';
 import { goSection } from '../components/Layout.jsx';
 import { Count, prefersReducedMotion, useReveal, useSpotlight } from '../fx.js';
 
@@ -212,7 +213,7 @@ function Join({ domain }) {
         </form>
       </div>
       <div className="bn-quick">
-        <Link className="bn-tile glassy" to="/login" data-reveal data-spot><Icon name="user" /><b>Log in</b><small>Already registered</small></Link>
+        <LoginLink className="bn-tile glassy" data-reveal data-spot><Icon name="user" /><b>Log in</b><small>Already registered</small></LoginLink>
         <Link className="bn-tile glassy" to="/signup" data-reveal style={{ '--d': '80ms' }} data-spot><Icon name="plus" /><b>Sign up</b><small>Create an account</small></Link>
         <a className="bn-tile glassy" href="#/" onClick={(e) => { e.preventDefault(); goSection('faq'); }} data-reveal style={{ '--d': '160ms' }} data-spot><Icon name="tag" /><b>Questions</b><small>Read the FAQ</small></a>
         <Link className="bn-tile dark" to="/verify" data-reveal style={{ '--d': '240ms' }} data-spot><Icon name="shield" /><b>Verify email</b><small>Enter your code</small></Link>
@@ -270,7 +271,7 @@ export default function Landing() {
               ) : (
                 <>
                   <Link className="bn-btn sm" to="/signup">Create account</Link>
-                  <Link className="bn-btn ghost" to="/login">Log in</Link>
+                  <LoginLink className="bn-btn ghost">Log in</LoginLink>
                 </>
               )}
             </div>

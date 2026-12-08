@@ -4,6 +4,7 @@ import { useSession } from '../session.jsx';
 import { useBodyClass } from '../hooks.js';
 import { useScrollState } from '../fx.js';
 import { Avatar, FlashBox, Icon, Pill } from './ui.jsx';
+import { LoginLink } from './AuthModal.jsx';
 
 /** Scroll to a section of the landing page (hash URLs are taken by the router, so plain #anchors can't be used). */
 export function goSection(id) {
@@ -57,7 +58,7 @@ export function PublicLayout({ children }) {
           {user
             ? <Link className="btn" to="/dashboard">Open dashboard</Link>
             : <>
-                <Link className="keep" to="/login">Log in</Link>
+                <LoginLink className="keep" onClick={() => setOpen(false)}>Log in</LoginLink>
                 <Link className="btn" to="/signup">Sign up</Link>
               </>}
         </nav>
@@ -81,7 +82,7 @@ export function PublicLayout({ children }) {
             {user
               ? <Link to="/dashboard">Dashboard</Link>
               : <>
-                  <Link to="/login">Log in</Link>
+                  <LoginLink>Log in</LoginLink>
                   <Link to="/signup">Create an account</Link>
                 </>}
           </nav>

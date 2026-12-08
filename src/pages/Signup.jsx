@@ -3,6 +3,7 @@ import { Link } from '../router.jsx';
 import { useSession } from '../session.jsx';
 import { useApi, useForm, usePageTitle, useSubmit } from '../hooks.js';
 import { ErrorList, FlashBox, Icon, PasswordField } from '../components/ui.jsx';
+import { LoginLink } from '../components/AuthModal.jsx';
 
 const EMPTY = {
   first_name: '', middle_name: '', last_name: '', suffix: '', student_no: '', college: '', program: '',
@@ -96,7 +97,7 @@ export default function Signup({ query }) {
             <PasswordField label="confirm password" {...bind('password2')} minLength={8} maxLength={72} required autoComplete="new-password" /></label>
           <div className="actions wide">
             <button className="btn" type="submit" disabled={busy}>Send verification code</button>
-            <Link className="btn ghost" to="/login">I already have an account</Link>
+            <LoginLink className="btn ghost">I already have an account</LoginLink>
           </div>
         </form>
       </div>

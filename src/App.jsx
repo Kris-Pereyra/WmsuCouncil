@@ -4,9 +4,9 @@ import { useSession } from './session.jsx';
 import { useBodyClass } from './hooks.js';
 import { AppShell, PublicLayout } from './components/Layout.jsx';
 import { Icon } from './components/ui.jsx';
+import { useAuthModal } from './components/AuthModal.jsx';
 
 import Landing from './pages/Landing.jsx';
-import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 import Verify from './pages/Verify.jsx';
 import Dashboard from './pages/Dashboard.jsx';
@@ -31,7 +31,7 @@ import Crud from './pages/Crud.jsx';
  */
 const ROUTES = [
   { path: '/', page: Landing, layout: 'public' },
-  { path: '/login', page: Login, layout: 'public', guest: true },
+  { path: '/login', page: LoginRoute, layout: 'public', guest: true },   // no page any more: opens the log-in pop-up over the home page
   { path: '/signup', page: Signup, layout: 'public', guest: true },
   { path: '/verify', page: Verify, layout: 'public' },
 
@@ -65,6 +65,13 @@ function Notice({ title, children }) {
   return <div className="wrap"><div className="card authcard narrow" style={{ margin: '40px auto' }}><h1>{title}</h1>{children}</div></div>;
 }
 
+
+/** "#/login" (redirects, the "please log in" guard, old bookmarks) shows the home page with the log-in pop-up on top. */
+function LoginRoute({ query }) {
+  const { open } = useAuthModal();
+  useEffect(() => { open({ next: query?.next }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return <Landing />;
+}
 
 // What the database error usually means and what to do about it (display only; nothing here changes how the system works).
 function dbHelp(message) {

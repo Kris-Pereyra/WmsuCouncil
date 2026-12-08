@@ -6761,3 +6761,114 @@ body>#root>p.muted {
   .pubmain .authshell { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); margin-block: clamp(28px, 4vw, 60px) }
   .authcard p.muted.small { margin-top: 24px }
 }
+
+
+/* ==========================================================================
+   LOG-IN POP-UP — blurred backdrop, glass card, two short fades and nothing else
+   ========================================================================== */
+@keyframes mFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes mRise { from { opacity: 0; transform: translateY(12px) scale(.985) } to { opacity: 1; transform: none } }
+
+.modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 4vw, 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(31, 29, 28, .32);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  animation: mFade .2s ease-out
+}
+
+.modal-root.leaving { opacity: 0; transition: opacity .16s ease-in }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .modal-root { background: rgba(31, 29, 28, .62) }
+}
+
+.modal-card {
+  position: relative;
+  width: min(100%, 440px);
+  margin: auto;
+  padding: clamp(26px, 4vw, 38px);
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .86));
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 40px 90px -30px rgba(31, 29, 28, .6), 0 0 0 1px rgba(110, 11, 16, .08);
+  animation: mRise .24s var(--ease)
+}
+
+.modal-card form { gap: 14px }
+.modal-card h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 1.95rem); line-height: 1.1; letter-spacing: -.02em }
+.modal-card .muted { margin: 0 }
+
+.modal-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  font: 800 22px/1 var(--sans);
+  color: #fff;
+  background: var(--crimson-grad);
+  box-shadow: 0 12px 24px -12px rgba(179, 25, 31, .75), inset 0 1px 0 rgba(255, 255, 255, .35)
+}
+
+.modal-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--ink-2);
+  background: rgba(31, 29, 28, .05);
+  border: 0;
+  transition: background .2s, color .2s
+}
+
+.modal-x:hover { background: rgba(179, 25, 31, .12); color: var(--red-lo) }
+.modal-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round }
+
+.modal-row { display: flex; justify-content: flex-end; margin-top: -4px }
+
+.modal-link {
+  padding: 2px 0;
+  font: 600 14px/1.3 var(--sans);
+  color: var(--red);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color .2s, color .2s
+}
+
+.modal-link:hover:not(:disabled) { color: var(--red-lo); text-decoration-color: currentColor }
+.modal-link:disabled { opacity: .5; cursor: default }
+
+.modal-foot { margin-top: 4px !important; text-align: center }
+.modal-code { letter-spacing: .5em; text-align: center; font-size: 1.3rem; font-variant-numeric: tabular-nums }
+
+.modal-card :focus-visible { outline: 3px solid var(--deep); outline-offset: 2px }
+
+@media (min-width:901px) {
+  .modal-card { width: min(100%, 500px); padding: 44px; border-radius: 34px }
+  .modal-card input { min-height: 56px; font-size: 17px }
+  .modal-card .btn { min-height: 58px; font-size: 17px }
+  .modal-mark { width: 56px; height: 56px; font-size: 26px }
+}
+
+@media (max-width:480px) {
+  .modal-root { align-items: end; padding: 12px }
+  .modal-card { border-radius: 26px 26px 20px 20px }
+}
