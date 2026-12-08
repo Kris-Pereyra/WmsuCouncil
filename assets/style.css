@@ -6390,7 +6390,6 @@ body>#root>p.muted {
 @keyframes bnRings { from { transform: scale(1) } to { transform: scale(1.08) } }
 @keyframes bnLine { from { background-position: 0 100%, 0 100% } to { background-position: 0 100%, 0 100% } }
 
-.bn-hero { display: block }
 
 .bn-simple {
   position: relative;
@@ -6535,4 +6534,230 @@ body>#root>p.muted {
     bottom: 10px;
     transform-origin: 0 50%
   }
+}
+
+
+/* ==========================================================================
+   SIZE-UP LAYER — public pages (landing, login, sign up) run about 30 % larger
+   and use nearly the full screen width.  Phones keep their compact sizes.
+   ========================================================================== */
+@media (min-width:901px) {
+
+  /* ---- header ---- */
+  .pubhead { padding-top: 16px }
+
+  .pubhead .pubbar {
+    max-width: min(1800px, calc(100% - 56px));
+    min-height: 86px;
+    padding: 0 18px 0 26px
+  }
+
+  .pubhead.scrolled .pubbar { min-height: 74px }
+
+  .pubhead .wmsu-link { width: 60px; height: 60px }
+  .pubhead .brand { gap: 14px; font-size: 26px }
+  .pubhead .brand .logo { width: 52px; height: 52px; border-radius: 15px; font-size: 24px }
+  .pubidentity { gap: 14px }
+
+  .pubnav { gap: 8px }
+  .pubnav a:not(.btn) { padding: 0 20px; min-height: 52px; font-size: 18px }
+  .pubnav a:not(.btn)::after { left: 20px; right: 20px; bottom: 9px; height: 3px }
+  .pubnav .btn { min-height: 56px; padding: 0 34px; font-size: 18px; margin-left: 8px }
+
+  /* ---- page shell ---- */
+  .wrap.bn {
+    max-width: min(1800px, 100%);
+    padding-inline: clamp(20px, 3vw, 56px);
+    gap: clamp(22px, 2.4vw, 36px);
+    padding-top: clamp(16px, 2.4vw, 34px);
+    padding-bottom: clamp(70px, 8vw, 130px)
+  }
+
+  .bn>section { scroll-margin-top: 120px }
+
+  .bn-panel { padding: clamp(32px, 3.8vw, 58px); border-radius: clamp(30px, 3.4vw, 46px) }
+
+  /* ---- type ---- */
+  .bn-eyebrow { gap: 11px; margin-bottom: 24px; padding: 11px 20px 11px 16px; font-size: 14.5px }
+  .bn-eyebrow i { width: 10px; height: 10px }
+  .bn-title { margin-bottom: 20px; font-size: clamp(2.9rem, 5.6vw, 5rem) }
+  .bn-sub { max-width: 58ch; font-size: clamp(17px, 1.6vw, 21px) }
+  .bn-head { padding: 12px 6px 8px }
+
+  /* ---- buttons / icons ---- */
+  .bn-btn { min-height: 64px; padding: 0 40px; font-size: 18.5px; gap: 10px }
+  .bn-btn.sm { min-height: 56px; padding: 0 34px; font-size: 17.5px }
+  .bn-actions { gap: 16px }
+  .bn-ico { width: 62px; height: 62px; border-radius: 20px }
+  .bn-ico .ico { width: 29px; height: 29px }
+  .bn-ico.big { width: 84px; height: 84px; border-radius: 26px }
+  .bn-ico.big .ico { width: 38px; height: 38px }
+
+  /* ---- hero ---- */
+  .bn-hero-main { min-height: clamp(580px, 54vw, 800px); padding: clamp(34px, 5vw, 92px); gap: clamp(30px, 5vw, 90px) }
+  .bn-hero-copy h1 { font-size: clamp(3.4rem, 7.2vw, 7rem) }
+  .bn-ledger { max-width: 640px; padding: clamp(26px, 2.8vw, 40px); border-radius: 36px }
+  .bn-ledger-top { font-size: 18px }
+  .bn-ledger-top em { font-size: 15px; padding: 6px 14px }
+  .bn-ledger-num { font-size: clamp(3.4rem, 5.2vw, 5rem); margin: 12px 0 22px }
+  .bn-meter { height: 13px }
+  .bn-ledger-rows>div { padding: 14px 0; font-size: 18.5px }
+  .bn-ledger-req>div { padding: 15px 20px; border-radius: 22px; column-gap: 16px }
+  .bn-ledger-req strong { font-size: 18px }
+  .bn-ledger-req small { font-size: 15px }
+
+  .bn-fee, .bn-split { min-height: 320px; gap: 10px }
+  .bn-fee small, .bn-split small { font-size: 14.5px }
+  .bn-fee strong, .bn-split strong { font-size: clamp(3.8rem, 6vw, 5.8rem) }
+  .bn-fee span, .bn-split span { font-size: 18px }
+  .bn-intro { gap: 28px }
+  .bn-intro p { font-size: clamp(18px, 1.9vw, 24px) }
+  .bn-points { gap: 14px 32px; font-size: 17.5px }
+
+  /* ---- features ---- */
+  .bn-why-center { min-height: 580px; gap: 8px }
+  .bn-why-center p { font-size: clamp(17px, 1.6vw, 21px); margin-bottom: 28px }
+  .bn-card { padding: 32px; gap: 12px; border-radius: 34px }
+  .bn-card h3 { font-size: 1.42rem }
+  .bn-card p { font-size: 17px }
+
+  /* ---- steps ---- */
+  .bn-agenda { gap: 30px }
+  .bn-carousel { height: clamp(380px, 36vw, 480px) }
+  .bn-slide { width: min(660px, 78%); padding: 40px 44px; border-radius: 38px; gap: 14px }
+  .bn-slide h3 { font-size: clamp(2.3rem, 3.4vw, 3.1rem) }
+  .bn-slide p { font-size: 19px; max-width: 40ch }
+  .bn-step { font-size: 7rem; top: 14px; right: 32px }
+  .bn-round { width: 62px; height: 62px }
+  .bn-chev { width: 12px; height: 12px }
+  .bn-dots { gap: 11px }
+  .bn-dots button { width: 13px; height: 13px }
+  .bn-dots button.on { width: 42px }
+
+  /* ---- fees ---- */
+  .bn-checks { gap: 18px; margin: 24px 0 32px }
+  .bn-checks li { font-size: 18.5px; gap: 15px }
+  .bn-checks .ico { width: 30px; height: 30px; padding: 5px }
+  .bn-price strong { font-size: clamp(3.8rem, 6.2vw, 5.8rem) }
+  .bn-price span { font-size: 18px }
+  .bn-seg button { padding: 12px 22px; font-size: 16.5px }
+  .bn-donut { width: min(290px, 46vw) }
+  .bn-donut small { font-size: 13.5px }
+  .bn-donut strong { font-size: 2.2rem }
+  .bn-split-list { gap: 20px }
+  .bn-split-list dt { font-size: 17px }
+  .bn-split-list dd { font-size: 1.9rem }
+  .bn-note { font-size: 15px }
+
+  /* ---- mosaic ---- */
+  .bn-mosaic { grid-auto-rows: clamp(170px, 18vw, 250px) }
+  .bn-mtile { padding: 28px; border-radius: 36px }
+  .bn-mcap b { font-size: clamp(1.6rem, 2.4vw, 2.2rem) }
+  .bn-mtile.crimson .bn-mcap b { font-size: clamp(2.2rem, 3.6vw, 3.2rem) }
+  .bn-mcap small { font-size: 16px }
+
+  /* ---- decision trail ---- */
+  .bn-tag { font-size: 14px; padding: 9px 18px }
+  .bn-msg { width: min(100%, 1040px); padding: 24px 32px 24px 26px; gap: 24px; border-radius: 36px }
+  .bn-msg p { font-size: 17.5px }
+  .bn-avatar { width: 66px; height: 66px }
+  .bn-thread::before { left: 58px }
+
+  /* ---- join ---- */
+  .bn-field { gap: 12px; margin: 30px 0 10px }
+  .bn-field span { font-size: 14.5px }
+  .bn-field input { min-height: 70px; padding: 0 30px; font-size: 19px }
+  .bn-hint { font-size: 16.5px; min-height: 30px }
+  .bn-tile { min-height: 230px; padding: 28px; border-radius: 36px }
+  .bn-tile>.ico { width: 48px; height: 48px; padding: 11px; border-radius: 16px; top: 24px; left: 28px }
+  .bn-tile b { font-size: 1.95rem }
+  .bn-tile small { font-size: 16px }
+
+  /* ---- FAQ ---- */
+  .bn-acc-item button { font-size: 1.32rem; padding: 26px 6px }
+  .bn-acc-item button i { width: 42px; height: 42px }
+  .bn-acc-item button i::before, .bn-acc-item button i::after { width: 16px; height: 2.5px }
+  .bn-acc-body p { font-size: 18px; padding-bottom: 26px }
+  .bn-faq-art { min-height: 380px }
+  .bn-faq-art p { font-size: clamp(2.6rem, 4.4vw, 4rem) }
+
+  /* ---- footer ---- */
+  .pubfoot .wrap { max-width: min(1800px, 100%); padding-inline: clamp(20px, 3vw, 56px) }
+  .pubfoot { font-size: 17px }
+  .pubfoot nav a { font-size: 17px }
+  .pubfoot h4 { font-size: 14px }
+  .pubfoot .brand { font-size: 24px }
+  .foot-base { font-size: 15px }
+
+  /* ---- log in / sign up ---- */
+  .pubmain .authshell { max-width: min(1320px, 100%) }
+  .authside h2 { font-size: clamp(2.6rem, 4vw, 3.6rem) }
+  .authside p, .authside li { font-size: 18px }
+  .authcard { padding: clamp(34px, 3.4vw, 54px) }
+  .authcard h1 { font-size: clamp(2.4rem, 3.4vw, 3.2rem) }
+  .authcard>p.muted, .authcard label span { font-size: 16.5px }
+  .authcard input, .authcard select { min-height: 58px; font-size: 17.5px; padding-inline: 20px }
+  .authcard .btn { min-height: 60px; font-size: 18px }
+}
+
+/* phones and small tablets: same bento, just a little roomier than before */
+@media (max-width:900px) {
+  .bn-btn.sm { min-height: 46px }
+  .bn-title { font-size: clamp(2.2rem, 7.4vw, 3rem) }
+}
+
+/* ---- database error screen (React and PHP versions share these rules) ---- */
+.dbnotice { max-width: 620px; margin: clamp(24px, 6vw, 70px) auto; text-align: left; animation: bnUp .7s var(--ease) backwards }
+
+.dbnotice-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  font: 800 26px/1 var(--sans);
+  color: #fff;
+  background: var(--crimson-grad);
+  box-shadow: 0 14px 26px -12px rgba(179, 25, 31, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+  animation: bnPulse 2.4s infinite
+}
+
+.dbnotice-ico .ico { width: 26px; height: 26px }
+.dbnotice h1 { margin: 0 0 10px }
+.dbnotice-what { margin: 0 0 14px; font-weight: 600; color: var(--ink) }
+.dbnotice-steps { margin: 0 0 18px; padding-left: 1.2em; display: grid; gap: 8px; color: var(--ink-2); line-height: 1.55 }
+
+.dbnotice-raw {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(179, 25, 31, .07);
+  border: 1px solid rgba(179, 25, 31, .18)
+}
+
+.dbnotice-raw span { font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--red-lo) }
+.dbnotice-raw code { word-break: break-word; font-size: 13.5px; background: none; color: var(--ink) }
+.dbnotice-actions { display: flex; flex-wrap: wrap; gap: 12px }
+
+/* header fit: keep the links on one line and vertically centred; tablet-landscape gets a middle size */
+.pubnav { align-items: center }
+.pubnav a:not(.btn) { display: inline-flex; align-items: center; white-space: nowrap }
+
+@media (min-width:901px) and (max-width:1199px) {
+  .pubhead .pubbar { min-height: 76px; padding: 0 14px 0 20px }
+  .pubhead .wmsu-link { width: 48px; height: 48px }
+  .pubhead .brand { font-size: 21px; gap: 10px }
+  .pubhead .brand .logo { width: 42px; height: 42px; font-size: 20px }
+  .pubnav { gap: 2px }
+  .pubnav a:not(.btn) { padding: 0 12px; min-height: 44px; font-size: 16px }
+  .pubnav a:not(.btn)::after { left: 12px; right: 12px }
+  .pubnav .btn { min-height: 48px; padding: 0 24px; font-size: 16px; margin-left: 4px }
+}
+
+@media (min-width:901px) {
+  .pubmain .authshell { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); margin-block: clamp(28px, 4vw, 60px) }
+  .authcard p.muted.small { margin-top: 24px }
 }

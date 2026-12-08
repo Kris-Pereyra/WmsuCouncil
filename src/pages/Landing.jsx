@@ -35,6 +35,7 @@ function Eyebrow({ children, tone }) {
   return <span className={'bn-eyebrow' + (tone ? ' ' + tone : '')}><i aria-hidden="true" />{children}</span>;
 }
 
+/** Three steps shown as a carousel: buttons, dots, swipe, arrow keys and a gentle auto-advance that pauses on interaction. */
 function Steps() {
   const n = STEPS.length;
   const [i, setI] = useState(0);
@@ -234,23 +235,55 @@ export default function Landing() {
     <div className="wrap bn" ref={root}>
       {/* ---------------- hero */}
       <section className="bn-hero" id="hero" aria-labelledby="hero-title">
-        <div className="bn-simple">
-          <span className="bn-simple-eyebrow">WMSU student council finance</span>
-          <h1 id="hero-title">
-            <span className="l1">Know where every peso</span>
-            <span className="l2">of the council goes.</span>
-          </h1>
-          <p className="bn-simple-strong">Simpler collections. Clearer spending.</p>
-          <p className="bn-simple-text">Council Funds keeps collections, budgets, projects and expenses in one place. It is open to every verified student and managed by the officers you elected.</p>
-          <div className="bn-simple-actions">
-            {user ? (
-              <Link className="bn-btn sm" to="/dashboard">Open dashboard</Link>
-            ) : (
-              <>
-                <Link className="bn-btn sm" to="/signup">Create account</Link>
-                <button type="button" className="bn-btn sm ghost" onClick={() => goSection('features')}>Explore features</button>
-              </>
-            )}
+        <div className="bn-panel crimson bn-hero-main" data-spot>
+          <span className="bn-arc a1" aria-hidden="true" /><span className="bn-arc a2" aria-hidden="true" /><span className="bn-arc a3" aria-hidden="true" />
+          <div className="bn-hero-copy">
+            <Eyebrow tone="light">WMSU student council finance</Eyebrow>
+            <h1 id="hero-title">Know where every <em>peso</em> of the student council goes.</h1>
+          </div>
+          <aside className="bn-ledger" aria-label="Example of the dashboard">
+            <div className="bn-ledger-top"><span>Fund balance</span><em>Example data</em></div>
+            <Count as="strong" className="bn-ledger-num" to={18299.5} decimals={2} prefix={cur} />
+            <div className="bn-meter"><i /></div>
+            <div className="bn-ledger-rows">
+              <div><span>Collected</span><b className="pos">{cur}30,450.00</b></div>
+              <div><span>Spent</span><b className="neg">{cur}12,150.50</b></div>
+            </div>
+            <div className="bn-ledger-req">
+              <div><span className="pill pending">Pending</span><strong>Leadership Training</strong><small>{cur}25,000.00 requested</small></div>
+              <div><span className="pill approved">Approved</span><strong>Intramurals</strong><small>{cur}60,000.00 requested</small></div>
+            </div>
+          </aside>
+        </div>
+
+        <div className="bn-hero-row">
+          <div className="bn-panel blush bn-fee" data-reveal data-spot>
+            <small>Annual student fee</small>
+            <Count as="strong" to={270} prefix={cur} />
+            <span>Insurance {cur}70 + CSC {cur}200</span>
+          </div>
+          <div className="bn-panel bn-intro" data-reveal style={{ '--d': '100ms' }} data-spot>
+            <p>Council Funds keeps collections, budgets, projects and expenses in one place. It is open to every verified student and managed by the officers you elected.</p>
+            <div className="bn-actions">
+              {user ? (
+                <Link className="bn-btn" to="/dashboard">Open dashboard</Link>
+              ) : (
+                <>
+                  <Link className="bn-btn sm" to="/signup">Create account</Link>
+                  <Link className="bn-btn ghost" to="/login">Log in</Link>
+                </>
+              )}
+            </div>
+            <ul className="bn-points">
+              <li><Icon name="shield" />Verified school emails only</li>
+              <li><Icon name="inbox" />College Mayor approval for funding</li>
+            </ul>
+          </div>
+          <div className="bn-panel dark bn-split" data-reveal style={{ '--d': '200ms' }} data-spot>
+            <span className="bn-arc a1" aria-hidden="true" />
+            <small>College and university</small>
+            <Count as="strong" to={70} suffix=" / 30" />
+            <span>share of every verified fee</span>
           </div>
         </div>
       </section>
@@ -261,7 +294,7 @@ export default function Landing() {
           <Eyebrow tone="light">Features</Eyebrow>
           <h2 id="why-title" className="bn-title">Everything the council needs, <em>nothing it doesn’t</em></h2>
           <p>One system for the money side of student government, from the first fee payment to the last receipt.</p>
-                  </article>
+        </article>
         {[
           ['shield', 'Verified students only', `Sign up with your ${domain} email and confirm it with a one-time code. No code, no account.`],
           ['wallet', 'Live fund balance', 'Total collected, total spent and what is left for each project, always calculated from the records and never typed in by hand.'],

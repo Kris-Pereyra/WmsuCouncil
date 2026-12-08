@@ -99,10 +99,13 @@ function db(bool $showError = true): PDO
             throw $ex;
         }
         public_start('Database not ready');
-        echo '<div class="flash err"><strong>Cannot connect to the database.</strong><br>'
-           . e($ex->getMessage()) . '</div>'
-           . '<p>Check the settings in <code>config.php</code>, then run the '
-           . '<a href="setup.php">setup page</a> to create the tables.</p>';
+        echo '<div class="wrap"><div class="card authcard narrow dbnotice" role="alert">'
+           . '<span class="dbnotice-ico" aria-hidden="true">!</span>'
+           . '<h1>Cannot connect to the database</h1>'
+           . '<p class="dbnotice-what">Check that MySQL/MariaDB is running and that the settings in <code>config.php</code> are right, then run the <a href="setup.php">setup page</a> once to create the tables.</p>'
+           . '<p class="dbnotice-raw"><span>Server said</span><code>' . e($ex->getMessage()) . '</code></p>'
+           . '<div class="dbnotice-actions"><a class="btn" href="">Try again</a><a class="btn ghost" href="setup.php">Open setup</a></div>'
+           . '</div></div>';
         public_end();
         exit;
     }

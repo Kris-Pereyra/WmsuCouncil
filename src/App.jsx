@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { matchPath, navigate, useRoute, Link } from './router.jsx';
 import { useSession } from './session.jsx';
 import { useBodyClass } from './hooks.js';
 import { AppShell, PublicLayout } from './components/Layout.jsx';
+import { Icon } from './components/ui.jsx';
 
 import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
@@ -64,9 +65,42 @@ function Notice({ title, children }) {
   return <div className="wrap"><div className="card authcard narrow" style={{ margin: '40px auto' }}><h1>{title}</h1>{children}</div></div>;
 }
 
+
+// What the database error usually means and what to do about it (display only; nothing here changes how the system works).
+function dbHelp(message) {
+  const m = String(message || '');
+  if (/2002|refused|timed out|No such file|getaddrinfo/i.test(m)) return ['MySQL/MariaDB is not running or not reachable.', ['Start MySQL in the XAMPP Control Panel (or start your MariaDB service).', 'Check DB_HOST and DB_PORT in config.php. XAMPP normally uses 127.0.0.1 and 3306.']];
+  if (/1049|Unknown database/i.test(m)) return ['The database has not been created yet.', ['Open setup.php once and create the administrator account. It creates the student_council_funds database and its tables.']];
+  if (/1045|Access denied/i.test(m)) return ['MySQL refused the user name or password.', ['Set DB_USER and DB_PASS in config.php to match your MySQL account. XAMPP\u2019s default is root with an empty password.']];
+  if (/could not find driver/i.test(m)) return ['PHP is missing the MySQL driver.', ['Enable the pdo_mysql extension in php.ini, then restart PHP/Apache.']];
+  if (/Cannot reach the server/i.test(m)) return ['The PHP back end is not answering.', ['Start it with npm run dev (or npm start), or start Apache in XAMPP.', 'Open the site from the address that command prints, not from a saved file.']];
+  return ['The site could not talk to the database.', ['Check config.php, make sure MySQL/MariaDB is running, then open setup.php.']];
+}
+
+function DbNotice({ message, onRetry }) {
+  const [what, steps] = dbHelp(message);
+  const [busy, setBusy] = useState(false);
+  const retry = async () => { setBusy(true); try { await onRetry(); } finally { setBusy(false); } };
+  return (
+    <div className="wrap">
+      <div className="card authcard narrow dbnotice" role="alert">
+        <span className="dbnotice-ico" aria-hidden="true"><Icon name="shield" /></span>
+        <h1>Cannot reach the database</h1>
+        <p className="dbnotice-what">{what}</p>
+        <ol className="dbnotice-steps">{steps.map((t) => <li key={t}>{t}</li>)}</ol>
+        <p className="dbnotice-raw"><span>Server said</span><code>{message}</code></p>
+        <div className="dbnotice-actions">
+          <button type="button" className="btn" onClick={retry} disabled={busy}>{busy ? 'Checking\u2026' : 'Try again'}</button>
+          <a className="btn ghost" href="../setup.php">Open setup</a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const route = useRoute();
-  const { loading, user, dbError } = useSession();
+  const { loading, user, dbError, refresh } = useSession();
   const hit = find(route.path);
 
   const needLogin = hit && hit.layout === 'app' && !user;
@@ -91,10 +125,7 @@ export default function App() {
   if (dbError && hit.path !== '/') {
     return (
       <PublicLayout>
-        <Notice title="Cannot reach the database">
-          <p>{dbError}</p>
-          <p className="muted small">Check <code>config.php</code>, make sure MySQL/MariaDB is running, then run <a href="../setup.php">setup.php</a>.</p>
-        </Notice>
+        <DbNotice message={dbError} onRetry={refresh} />
       </PublicLayout>
     );
   }
